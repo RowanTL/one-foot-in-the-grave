@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckw1w4w2f8mgq"]
+
+[ext_resource type="PackedScene" uid="uid://bu40cw7sf0kj8" path="res://scenes/op.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://h0io3nwr5chj" path="res://scenes/op_camera.gd" id="2_0wfyh"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o5qli"]
+vertices = PackedVector3Array(-29.5, 1.5, -29.5, -29.5, 1.5, 29.5, 29.5, 1.5, 29.5, 29.5, 1.5, -29.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(60, 2, 60)
+
+[node name="Main" type="Node"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_o5qli")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D" groups=["floor"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground"]
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86818373, -0.44170403, -0.22617394, 0.031146722, -0.40637118, 0.91317713, -0.49526456, -0.79985005, -0.3390472, 0, 23.182356, 0)
+shadow_enabled = true
+
+[node name="OP" parent="." instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="OPCamera" type="Camera3D" parent="." node_paths=PackedStringArray("op")]
+transform = Transform3D(1, 0, 0, 0, 0.8582799, 0.5131817, 0, -0.5131817, 0.8582799, 0, 12.831384, 19.476093)
+fov = 26.412445
+script = ExtResource("2_0wfyh")
+op = NodePath("../OP")
+
+[node name="RayCast3D" type="RayCast3D" parent="OPCamera"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bu40cw7sf0kj8"]
+
+[ext_resource type="Script" uid="uid://bu757kir1dkei" path="res://op.gd" id="1_ol5df"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cqloo"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ol5df"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vehjn"]
+albedo_color = Color(0.8204015, 0.31227127, 0.56042606, 1)
+
+[node name="OP" type="CharacterBody3D"]
+script = ExtResource("1_ol5df")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_cqloo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_ol5df")
+surface_material_override/0 = SubResource("StandardMaterial3D_vehjn")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
